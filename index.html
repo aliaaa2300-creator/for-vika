@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Викуши 🫶</title>
+    <style>
+        /* Общие настройки и анимированный градиент на фоне */
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(-45deg, #ffe5ec, #ffc2d1, #ffe5ec, #fbc4ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a5568;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Контейнер для летающих фоновых сердечек */
+        .hearts-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 71, 126, 0.2);
+            font-size: 24px;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Главная карточка открытки */
+        .card-container {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 143, 171, 0.3);
+            text-align: center;
+            max-width: 360px;
+            width: 85%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+
+        /* Анимированное главное сердце */
+        .heart-main {
+            font-size: 85px;
+            line-height: 1;
+            margin: 20px 0;
+            display: inline-block;
+            animation: pulse 1.2s infinite ease-in-out;
+            filter: drop-shadow(0 4px 8px rgba(255, 71, 126, 0.3));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #d63384;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .sub-text {
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: #6c757d;
+        }
+
+        /* Стильный блок кнопок */
+        .buttons-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 15px rgba(255, 71, 126, 0.15);
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, #ff477e 0%, #ff7096 100%);
+            color: white;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3);
+        }
+
+        .btn-close {
+            background: #ffffff;
+            color: #778da9;
+            border: 1px solid #e1e8ed;
+        }
+
+        .btn-close:hover {
+            transform: scale(1.05) translateY(-3px);
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Задний фон с сердечками -->
+    <div class="hearts-background" id="heartsBg"></div>
+
+    <!-- Карточка -->
+    <div class="card-container">
+        <div class="heart-main">❤️</div>
+        <h1 id="mainTitle">Для Викуши</h1>
+        <p class="sub-text" id="subText">У меня для тебя кое-что есть...</p>
+        
+        <div class="buttons-group">
+            <button class="btn btn-open" onclick="openCard()">Открыть</button>
+            <button class="btn btn-close" onclick="closeCard()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // Скрипт для создания летающих сердечек на фоне
+        const heartsBg = document.getElementById('heartsBg');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = '🌸'; // Можно заменить на 💕, 💖, ✨
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            heartsBg.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+        setInterval(createHeart, 400);
+
+        // Что происходит при нажатии на "Открыть"
+        function openCard() {
+            document.getElementById('mainTitle').innerText = "Ты самая лучшая! ✨";
+            document.getElementById('subText').innerText = "Пусть этот день принесет тебе много улыбок и тепла! Обожаю тебя! 💖";
+            document.querySelector('.buttons-group').style.display = 'none'; // Прячем кнопки
+        }
+
+        // Что происходит при нажатии на "Закрыть"
+        function closeCard() {
+            alert("Ну ладно, закрываем... Но знай, что ты все равно классная! 😊");
+        }
+    </script>
+</body>
+</html>
